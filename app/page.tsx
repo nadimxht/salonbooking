@@ -1,101 +1,129 @@
 // app/page.tsx
+'use client';
+
 import React from 'react';
 import BookingForm from '@/components/BookingForm';
+import ScrollReveal from '@/components/ScrollReveal';
 import styles from './page.module.css';
 
 export default function Home() {
   return (
-    <div>
-      {/* Navigation Layout */}
+    <div className={styles.pageWrapper}>
+      {/* Native Scroll Reveal Micro-Interaction Observer Engine */}
+      <ScrollReveal />
+
+      {/* Fixed Navigation Layout */}
       <nav className={styles.navbar}>
         <div className={styles.navContainer}>
           <span className={styles.logo}>9CraftStudio</span>
           <div className={styles.navLinks}>
-            <a href="#about">The Studio</a>
-            <a href="#gallery">Gallery Experience</a>
-            <a href="#book">Reservations</a>
+            <a href="#about">The Space</a>
+            <a href="#looks">Atmosphere</a>
+            <a href="#gallery">The Philosophy</a>
+            <a href="#nails">Nail Architecture</a>
           </div>
-          <a href="#book" className={styles.navBtn}>Book Seat</a>
+          <a href="#book" className={styles.navBtn}>Reserve Seat</a>
         </div>
       </nav>
 
       {/* Section 1: Cinematic Ambient Video Hero */}
-     <header className={styles.hero}>
-  <video 
-    className={styles.heroVideoBackground} 
-    autoPlay 
-    loop 
-    muted 
-    playsInline
-    preload="auto"
-  >
-    <source src="/hero-clip.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
-  </video>
-  <div className={styles.heroOverlay} />
-  <div className={styles.heroSplitLayout}>
-  <div className={styles.heroContent}>
-    <h1>Elevate your hair.<br />Define your <span>vibe</span>.</h1>
-    <p>Bespoke modern hair art tailored entirely to you.</p>
-  </div>
-  <div className={styles.heroFormContainer}>
+      <header className={styles.hero}>
+        <video 
+          className={styles.heroVideoBackground} 
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+          preload="auto"
+        >
+          <source src="/hero-clip.mp4" type="video/mp4" />
+        </video>
+        <div className={styles.heroOverlay} />
+        <div className={styles.heroSplitLayout}>
+          <div className={styles.heroContent}>
+            <span className={styles.sectionLabel}>Bespoke Hair Design</span>
+            <h1>Elevate your hair.<br />Define your <span>vibe</span>.</h1>
+            <p className="revealHidden">
+              We view structural hair design and custom geometry as personal forms of architecture. 
+              Our space operates strictly by private appointment, ensuring an uninterrupted, 
+              collaborative session tailored entirely to your personal identity.
+            </p>
+          </div>
+          <div className={styles.heroFormContainer}>
             <BookingForm />
           </div>
-  </div>
-</header>
+        </div>
+      </header>
+
       {/* Section 2: Split Scroll Showcase (The Studio) */}
       <section id="about" className={styles.showcaseSection}>
         <div className={styles.editorialGrid}>
           <div className={styles.editorialText}>
+            <span className={styles.sectionLabel}>01 / Spatial Intent</span>
             <h3>Settle Into Pure Minimalism</h3>
-            <p>
-              Our studio space provides a quiet, peaceful sanctuary from the busy city outside. 
-              Every styling chair is spaced widely apart to ensure privacy and focus during your session.
+            <p className="revealHidden">
+              Our studio layout provides a quiet, intentional sanctuary from the fast-paced 
+              rhythms of the outside city. We consciously bypassed the standard, crowded salon 
+              floor template to create an environment rooted in absolute clarity.
+            </p>
+            <p className={`${styles.secondaryDetail} revealHidden delay-100`}>
+              Every styling capsule is widely separated to guarantee complete conversational privacy, 
+              undivided artist focus, and low-sensory comfort during your transformation process.
             </p>
           </div>
           <div className={styles.mediaFrame}>
-            {/* Replace /studio-interior.jpg with your photo path */}
-            <img src="/studio-interior.jpg" alt="L'Atelier Salon Studio Interior Design" />
-          </div>
-        </div>
-      </section>
-<section id="looks" className={styles.videoGridSection}>
-        <div className={styles.sectionHeader}>
-          <h2>Atmosphere & Styling Motion</h2>
-          <p>Watch our styling sessions and technical processes in motion.</p>
-        </div>
-        <div className={styles.dualVideoGrid}>
-          <div className={styles.videoCard}>
-            <video src="/showcase-video-1.mp4" autoPlay loop muted playsInline />
-          </div>
-          <div className={styles.videoCard}>
-            <video src="/showcase-video-2.mp4" autoPlay loop muted playsInline />
+            <img src="/studio-interior.jpg" alt="Minimalist Salon Studio Interior Design" />
           </div>
         </div>
       </section>
 
-      {/* Section 3: Alternating Editorial Showcase (The Service Experience) */}
-      <section id="gallery" className={styles.showcaseSection} style={{ backgroundColor: '#FFF' }}>
-        <div className={styles.showcaseSection}>
-          <div className={styles.editorialGrid}>
-            <div className={styles.mediaFrame}>
-              {/* Replace /styling-session.jpg with your photo path */}
-              <img src="/studio-session.jpg" alt="Stylist Working at Hair Station" />
-            </div>
-            <div className={styles.editorialText}>
-              <h3>Premium Organic Color Systems</h3>
-              <p>
-                We do not use harsh chemicals. Our boutique formulas are infused with premium protective ingredients 
-                designed to boost structural hair health, thickness, and mirror-like shine.
-              </p>
-            </div>
+      {/* Section 3: Dual Video Atmosphere Reel */}
+      <section id="looks" className={styles.videoGridSection}>
+        <div className={styles.sectionHeader}>
+          <span className={styles.sectionLabel}>02 / Technical Motion</span>
+          <h2>Atmosphere & Styling Cadence</h2>
+          <p className="revealHidden">A raw, close-up look into our live chemical compositions, precise dry-cutting, and organic styling finishes.</p>
+        </div>
+        <div className={styles.dualVideoGrid}>
+          <div className={styles.videoCard}>
+            <video src="/showcase-video-1.mp4" autoPlay loop muted playsInline />
+            <div className={styles.videoMeta}>Aesthetic Texture Mapping</div>
+          </div>
+          <div className={styles.videoCard}>
+            <video src="/showcase-video-2.mp4" autoPlay loop muted playsInline />
+            <div className={styles.videoMeta}>Dimensional Balance & Tinting</div>
           </div>
         </div>
       </section>
-      <section id="nails" className={styles.showcaseSection} style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #EAE6DF' }}>
+
+      {/* Section 4: Alternating Editorial Showcase (The Service Experience) */}
+      <section id="gallery" className={styles.showcaseSection} style={{ backgroundColor: '#FFFFFF' }}>
+        <div className={styles.editorialGrid}>
+          <div className={styles.mediaFrame}>
+            <img src="/studio-session.jpg" alt="Stylist Executing Precision Hair Painting" />
+          </div>
+          <div className={styles.editorialText}>
+            <span className={styles.sectionLabel}>03 / Compound Integrity</span>
+            <h3>Premium Organic Color Chemistry</h3>
+            <p className="revealHidden">
+              True beauty shouldn't come at the cost of structural biological health. We do not tolerate 
+              harsh, aggressive stripping agents or ammonia-heavy formulas that weaken the hair core over time.
+            </p>
+            <p className={`${styles.secondaryDetail} revealHidden delay-100`}>
+              Our curated backbar treatments are infused with botanical lipid protections, pure proteins, 
+              and cold-pressed oils. This advanced formulation actively restores hair elasticity, ensures long-term 
+              color retention, and creates a dense, light-reflective gloss finish.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: The Nail Atelier */}
+      <section id="nails" className={styles.showcaseSection} style={{ backgroundColor: '#FAF9F6', borderTop: '1px solid var(--border-stroke)' }}>
         <div className={styles.sectionHeader}>
-          <h2>The Nail Atelier</h2>
-          <p>Precision Russian cuticle care, structured extensions, and custom minimalist design work.</p>
+          <span className={styles.sectionLabel}>04 / Linear Extensions</span>
+          <h2>The Nail Atelier Counter</h2>
+          <p className="revealHidden">Where advanced non-invasive Russian cuticle care merges with clean, hand-painted structural artistry.</p>
         </div>
 
         {/* 3 Video Nail Showcase Grid */}
@@ -112,37 +140,25 @@ export default function Home() {
         </div>
 
         {/* Dedicated Nail Artist Feature Card */}
-        <div className={styles.artistSection}>
-          <div className={styles.artistCard}>
-            <div className={styles.artistImageFrame}>
-              <img src="/nail-artist.jpg" alt="Lead Nail Artist" />
-            </div>
-            <h4>Maya Celina</h4>
-            <p>Master Nail Architect</p>
-          </div>
-          <div className={styles.editorialText}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#B59A72', display: 'block', marginBottom: '8px' }}>Meet Your Artist</span>
-            <h3>Sculpted Gel Extensions & Clean Line Art</h3>
-            <p>
-              Maya specializes in high-durability structured overlays, precise Russian manicures, and pristine, minimalist hand-painted line work. Utilizing premium hypoallergenic gel-X systems, she builds nail enhancements engineered to preserve natural nail structure while delivering an uncompromised editorial finish.
-            </p>
-            <a href="#book" className={styles.navBtn} style={{ display: 'inline-block', marginTop: '24px' }}>Secure A Chair With Maya</a>
-          </div>
-        </div>
+        
       </section>
       
-      {/* Section 4: Deep Interactive Booking Section */}
+      {/* Section 6: Deep Interactive Booking Section */}
       <section id="book" className={styles.bookingSection}>
         <div className={styles.sectionHeader}>
+          <span className={styles.sectionLabel}>05 / Micro-Scheduling</span>
           <h2>Reserve Your Chair Experience</h2>
-          <p>Real-time slot tracking. Approvals are triggered immediately via WhatsApp.</p>
+          <p className="revealHidden">Select your treatment and explore open slots on our 7-day matrix grid below. Your confirmation details will stream directly to your WhatsApp profile.</p>
         </div>
-        <BookingForm />
+        <div className={styles.interactiveFormWrapper}>
+          <BookingForm />
+        </div>
       </section>
 
       {/* Global Minimal Footer */}
       <footer className={styles.footer}>
-        © 2026 L'Atelier Studio. Crafted with absolute precision.
+        <div>9CraftStudio — Private Salon Architecture</div>
+        <p className="revealHidden">© 2026 Crafted with absolute precision. All business data synchronized via live cloud matrix streams.</p>
       </footer>
     </div>
   );

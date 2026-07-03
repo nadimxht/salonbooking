@@ -84,7 +84,7 @@ export default function AdvancedAdminDashboard() {
     <div className={styles.container}>
       <header className={styles.header}>
         <div>
-          <h1>L'Atelier Engine</h1>
+          <h1>9craft Crew</h1>
           <p style={{ color: '#8C8273', fontSize: '0.9rem' }}>Studio control desk & CRM</p>
         </div>
         
@@ -188,7 +188,7 @@ export default function AdvancedAdminDashboard() {
           </p>
           <textarea 
             className={styles.textarea}
-            placeholder="Type your message here... (e.g., 'Hey! Use coupon CODE ATELIER26 for 15% off nails with Maya this weekend only!')"
+            placeholder="15% off sur les ongles !! Reservez vos rendez-vous dès maintenant. Cliquez sur le lien pour réserver votre créneau : [insérer le lien de réservation]"
             value={broadcastMessage}
             onChange={(e) => setBroadcastMessage(e.target.value)}
           />

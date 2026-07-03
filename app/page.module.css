@@ -567,3 +567,90 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
+/* Styling Enhancements for Text Layout & Micro-Animations */
+
+.pageWrapper {
+  opacity: 0;
+  animation: fadeInContainer 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInContainer {
+  to { opacity: 1; }
+}
+
+.sectionLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #B59A72;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: labelReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+@keyframes labelReveal {
+  to {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+}
+
+.heroContent p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-top: 24px;
+  max-width: 540px;
+}
+
+.secondaryDetail {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  opacity: 0.85;
+  margin-top: 14px;
+}
+
+.videoMeta {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-weight: 500;
+  transition: var(--transition-snappy);
+}
+
+.videoCard:hover .videoMeta {
+  color: var(--text-primary);
+  transform: translateX(4px);
+}
+
+.inlineActionLink {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--text-primary);
+  padding-bottom: 4px;
+  transition: var(--transition-snappy);
+}
+
+.inlineActionLink:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateX(6px);
+}
+
+.interactiveFormWrapper {
+  max-width: 1200px;
+  margin: 48px auto 0 auto;
+  animation: scaleReveal 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
